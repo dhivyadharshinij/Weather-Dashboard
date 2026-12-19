@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive real-time weather dashboard using JavaScript and public REST APIs.">
+  <title>WeatherNow | Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>    
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WeatherNow home"><span class="brand-mark">☀</span> Weather<span>Now</span></a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR DAILY WEATHER COMPANION</p>
+          <h1>Weather, at a <em>glance.</em></h1>
+          <p class="intro">Simple, clear and up-to-date weather information for the place that matters to you.</p>
+        </div>
+
+        <form id="search-form" class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="city-input">Enter a city name</label>
+          <input id="city-input" type="search" placeholder="Search a city (e.g. Chennai)" autocomplete="off" required>
+          <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-hint">Try Chennai, London, Tokyo or New York</p>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite">Loading weather…</div>
+
+      <section id="weather-content" class="weather-content" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURRENT CONDITIONS</p>
+            <h2 id="location-name">—</h2>
+            <p id="updated-time" class="muted">Live weather data</p>
+          </div>
+          <div class="weather-symbol" id="weather-symbol" aria-hidden="true">☀️</div>
+        </div>
+
+        <div class="main-weather card">
+          <div class="temperature-block">
+            <p class="muted">CURRENT TEMPERATURE</p>
+            <div class="temperature"><span id="temperature">--</span><span class="degree">°C</span></div>
+            <h3 id="condition">—</h3>
+            <p class="feels">Feels like <strong id="feels-like">--°C</strong></p>
+          </div>
+          <div class="weather-art" aria-hidden="true">
+            <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          </div>
+        </div>
+
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">WEATHER DETAILS</p><h2>Today’s overview</h2></div>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric card"><span class="metric-icon">💧</span><p>Humidity</p><strong id="humidity">--%</strong><small>Moisture in the air</small></article>
+          <article class="metric card"><span class="metric-icon">💨</span><p>Wind speed</p><strong id="wind">-- km/h</strong><small>Current wind</small></article>
+          <article class="metric card"><span class="metric-icon">🌡️</span><p>Feels like</p><strong id="feels-card">--°C</strong><small>Perceived temperature</small></article>
+          <article class="metric card"><span class="metric-icon">☁️</span><p>Cloud cover</p><strong id="cloud">--%</strong><small>Sky coverage</small></article>
+        </div>
+
+        <div class="forecast-heading"><div><p class="eyebrow">COMING UP</p><h2>Next 6 hours</h2></div></div>
+        <div id="hourly-forecast" class="hourly-grid"></div>
+      </section>
+    </main>
+
+    <footer><span>WeatherNow</span> · Built with JavaScript, async/await and public REST APIs.<br><small>Weather data: Open-Meteo · No API key required.</small></footer>
+  </div>
+</body>
+</html>
